@@ -1,0 +1,27 @@
+{
+  "started": "2026-11-28T00:44:01",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+  "python": "3.15.2",
+  "runs": 10,
+  "seed": 77853,
+  "source_volume": {
+    "total_GB": 254.9,
+    "free_GB": 103.92,
+    "filesystem": "NTFS"
+  },
+  "target_volume": {
+    "total_GB": 30.96,
+    "free_GB": 30.96,
+    "filesystem": "FAT32"
+  },
+  "target_path": "D:\\io_target",
+  "conditions": [
+    "A_single",
+    "B_small",
+    "S_200",
+    "S_20000",
+    "E_empty",
+    "C_archive"
+  ]
+}

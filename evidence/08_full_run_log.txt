@@ -1,0 +1,163 @@
+Microsoft Windows [Version 10.0.26300.10075]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Windows\System32>rmdir /s /q D:\io_target
+The system cannot find the file specified.
+
+C:\Windows\System32>del C:\io_study\results_raw.csv
+
+C:\Windows\System32>del C:\io_study\bundle.tar
+Could Not Find C:\io_study\bundle.tar
+
+C:\Windows\System32>dir D:\
+ Volume in drive D is USB DRIVE
+ Volume Serial Number is CAF1-F57A
+
+ Directory of D:\
+
+File Not Found
+
+C:\Windows\System32>cd C:\io_study
+
+C:\io_study>python io_overhead_study.py run --work C:\io_study --target D:\io_target --runs 10
+{
+  "started": "2026-11-28T00:44:01",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+  "python": "3.15.2",
+  "runs": 10,
+  "seed": 77853,
+  "source_volume": {
+    "total_GB": 254.9,
+    "free_GB": 103.92,
+    "filesystem": "NTFS"
+  },
+  "target_volume": {
+    "total_GB": 30.96,
+    "free_GB": 30.96,
+    "filesystem": "FAT32"
+  },
+  "target_path": "D:\\io_target",
+  "conditions": [
+    "A_single",
+    "B_small",
+    "S_200",
+    "S_20000",
+    "E_empty",
+    "C_archive"
+  ]
+}
+
+=== Round 1/10  order: ['E_empty', 'A_single', 'B_small', 'S_20000', 'S_200', 'C_archive']
+  r01 E_empty   transfer      4.803s
+  r01 A_single  transfer    129.806s     15.41 MB/s
+  r01 B_small   transfer    173.012s     11.56 MB/s
+  r01 S_20000   transfer    542.994s      3.68 MB/s
+  r01 S_200     transfer    132.794s     15.06 MB/s
+  r01 C_archive create       15.003s    133.30 MB/s
+  r01 C_archive transfer    125.933s     15.88 MB/s
+  r01 C_archive extract     304.520s      6.57 MB/s
+  r01 C_archive total       445.456s      4.49 MB/s
+
+=== Round 2/10  order: ['B_small', 'A_single', 'S_20000', 'C_archive', 'E_empty', 'S_200']
+  r02 B_small   transfer    177.134s     11.29 MB/s
+  r02 A_single  transfer    126.145s     15.85 MB/s
+  r02 S_20000   transfer    543.844s      3.68 MB/s
+  r02 C_archive create       12.138s    164.77 MB/s
+  r02 C_archive transfer    125.796s     15.90 MB/s
+  r02 C_archive extract     303.412s      6.59 MB/s
+  r02 C_archive total       441.346s      4.53 MB/s
+  r02 E_empty   transfer      5.576s
+  r02 S_200     transfer    132.369s     15.11 MB/s
+
+=== Round 3/10  order: ['A_single', 'C_archive', 'S_200', 'B_small', 'S_20000', 'E_empty']
+  r03 A_single  transfer    126.079s     15.86 MB/s
+  r03 C_archive create        9.124s    219.20 MB/s
+  r03 C_archive transfer    125.958s     15.88 MB/s
+  r03 C_archive extract     303.042s      6.60 MB/s
+  r03 C_archive total       438.124s      4.56 MB/s
+  r03 S_200     transfer    132.526s     15.09 MB/s
+  r03 B_small   transfer    176.018s     11.36 MB/s
+  r03 S_20000   transfer    567.209s      3.53 MB/s
+  r03 E_empty   transfer      5.459s
+
+=== Round 4/10  order: ['C_archive', 'B_small', 'A_single', 'S_200', 'S_20000', 'E_empty']
+  r04 C_archive create       11.723s    170.60 MB/s
+  r04 C_archive transfer    126.027s     15.87 MB/s
+  r04 C_archive extract     300.704s      6.65 MB/s
+  r04 C_archive total       438.454s      4.56 MB/s
+  r04 B_small   transfer    173.849s     11.50 MB/s
+  r04 A_single  transfer    126.163s     15.85 MB/s
+  r04 S_200     transfer    132.568s     15.09 MB/s
+  r04 S_20000   transfer    532.125s      3.76 MB/s
+  r04 E_empty   transfer      5.446s
+
+=== Round 5/10  order: ['C_archive', 'S_20000', 'E_empty', 'A_single', 'B_small', 'S_200']
+  r05 C_archive create       11.766s    169.98 MB/s
+  r05 C_archive transfer    125.965s     15.88 MB/s
+  r05 C_archive extract     303.225s      6.60 MB/s
+  r05 C_archive total       440.957s      4.54 MB/s
+  r05 S_20000   transfer    520.777s      3.84 MB/s
+  r05 E_empty   transfer      5.486s
+  r05 A_single  transfer    126.239s     15.84 MB/s
+  r05 B_small   transfer    175.000s     11.43 MB/s
+  r05 S_200     transfer    132.638s     15.08 MB/s
+
+=== Round 6/10  order: ['C_archive', 'E_empty', 'A_single', 'S_20000', 'B_small', 'S_200']
+  r06 C_archive create       11.732s    170.47 MB/s
+  r06 C_archive transfer    125.608s     15.92 MB/s
+  r06 C_archive extract     303.228s      6.60 MB/s
+  r06 C_archive total       440.568s      4.54 MB/s
+  r06 E_empty   transfer      6.018s
+  r06 A_single  transfer    126.045s     15.87 MB/s
+  r06 S_20000   transfer    511.936s      3.91 MB/s
+  r06 B_small   transfer    173.448s     11.53 MB/s
+  r06 S_200     transfer    132.660s     15.08 MB/s
+
+=== Round 7/10  order: ['B_small', 'S_200', 'C_archive', 'E_empty', 'S_20000', 'A_single']
+  r07 B_small   transfer    175.803s     11.38 MB/s
+  r07 S_200     transfer    131.611s     15.20 MB/s
+  r07 C_archive create       10.279s    194.57 MB/s
+  r07 C_archive transfer    125.714s     15.91 MB/s
+  r07 C_archive extract     303.479s      6.59 MB/s
+  r07 C_archive total       439.472s      4.55 MB/s
+  r07 E_empty   transfer      5.821s
+  r07 S_20000   transfer    521.564s      3.83 MB/s
+  r07 A_single  transfer    125.967s     15.88 MB/s
+
+=== Round 8/10  order: ['A_single', 'B_small', 'C_archive', 'S_20000', 'S_200', 'E_empty']
+  r08 A_single  transfer    126.321s     15.83 MB/s
+  r08 B_small   transfer    174.902s     11.43 MB/s
+  r08 C_archive create       14.944s    133.84 MB/s
+  r08 C_archive transfer    125.736s     15.91 MB/s
+  r08 C_archive extract     303.957s      6.58 MB/s
+  r08 C_archive total       444.637s      4.50 MB/s
+  r08 S_20000   transfer    542.906s      3.68 MB/s
+  r08 S_200     transfer    132.188s     15.13 MB/s
+  r08 E_empty   transfer      5.493s
+
+=== Round 9/10  order: ['S_200', 'S_20000', 'A_single', 'E_empty', 'B_small', 'C_archive']
+  r09 S_200     transfer    132.140s     15.14 MB/s
+  r09 S_20000   transfer    514.502s      3.89 MB/s
+  r09 A_single  transfer    126.030s     15.87 MB/s
+  r09 E_empty   transfer      5.364s
+  r09 B_small   transfer    176.905s     11.31 MB/s
+  r09 C_archive create        9.753s    205.06 MB/s
+  r09 C_archive transfer    126.221s     15.85 MB/s
+  r09 C_archive extract     303.381s      6.59 MB/s
+  r09 C_archive total       439.355s      4.55 MB/s
+
+=== Round 10/10  order: ['S_20000', 'B_small', 'A_single', 'C_archive', 'E_empty', 'S_200']
+  r10 S_20000   transfer    541.246s      3.70 MB/s
+  r10 B_small   transfer    175.107s     11.42 MB/s
+  r10 A_single  transfer    126.068s     15.86 MB/s
+  r10 C_archive create       12.131s    164.87 MB/s
+  r10 C_archive transfer    126.215s     15.85 MB/s
+  r10 C_archive extract     303.403s      6.59 MB/s
+  r10 C_archive total       441.749s      4.53 MB/s
+  r10 E_empty   transfer      5.986s
+  r10 S_200     transfer    132.273s     15.12 MB/s
+
+Done. Raw data: C:\io_study\results_raw.csv
+
+C:\io_study>

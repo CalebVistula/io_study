@@ -1,0 +1,28 @@
+C:\io_study>powercfg /change standby-timeout-ac 30
+
+C:\io_study>cd C:\io_study
+
+C:\io_study>(echo datasets/& echo bundle.tar)> .gitignore
+
+C:\io_study>mkdir C:\io_study\evidence
+
+C:\io_study>dir C:\io_study
+ Volume in drive C has no label.
+ Volume Serial Number is 8433-10AC
+
+ Directory of C:\io_study
+
+11/28/2026  10:15 AM    <DIR>          .
+11/28/2026  10:14 AM                23 .gitignore
+11/28/2026  12:30 AM    <DIR>          datasets
+11/28/2026  10:15 AM    <DIR>          evidence
+11/28/2026  10:06 AM            50,914 fig_transfer_time.png
+11/28/2026  12:27 AM            12,411 io_overhead_study.py
+11/28/2026  05:09 AM             7,791 results_raw.csv
+11/28/2026  10:06 AM               856 results_summary.csv
+11/28/2026  10:06 AM             1,121 results_summary.md
+11/28/2026  12:44 AM               572 system_info.json
+               7 File(s)         73,688 bytes
+               3 Dir(s)  103,996,805,120 bytes free
+
+C:\io_study>
