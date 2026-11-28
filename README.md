@@ -63,5 +63,3 @@ Replace `D:` with your USB drive letter. Requires Python 3.12+ and `pip install 
 - Creating 2000 empty files costs 2.77 ms per file, about 11 % of the extra per-file time.
 - Archive route: create 11.86 s + transfer 125.92 s + extract 303.24 s = 441.01 s, slower than copying the small files directly (175.12 s).
 
-## AI assistance
-The experiment script and this README were drafted with the help of Claude (Anthropic). All measurements were collected by the author on his own hardware; the code was run and checked by the author.
